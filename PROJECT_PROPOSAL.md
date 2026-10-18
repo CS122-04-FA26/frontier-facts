@@ -9,8 +9,7 @@ Team Submission for Project Assignment #1
 
 **Team Members:**
 - Veer Saraf
-- [Name]
-- [Name]
+- Lipi Makwana
 
 **Team Motto:** A positive, unified, and factual way to look at humanity's frontier technologies — the ones carrying us toward a world of abundance.
 

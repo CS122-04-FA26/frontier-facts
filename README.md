@@ -19,12 +19,20 @@ Do not commit the data files. See [`data/README.md`](data/README.md).
 2. **Our World in Data Energy Dataset** (yearly energy, population, GDP)  
    https://github.com/owid/energy-data
 
+## Notebooks
+
+- `notebooks/Project_Assignment_02.ipynb` — progress report and first charts
+
+Download the data before re-running the notebook. See [`data/README.md`](data/README.md).
+
 ## Project structure
 
 ```
 README.md
+PROJECT_PROPOSAL.md
 data/          # download instructions only
-notebooks/     # analysis (to be added)
+notebooks/     # analysis
 src/           # source code (to be added)
 .gitignore
+requirements.txt
 ```
