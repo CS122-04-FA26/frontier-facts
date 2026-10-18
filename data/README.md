@@ -27,6 +27,8 @@ curl -L -o data/raw/owid-energy-data.csv \
   https://github.com/owid/energy-data/raw/master/owid-energy-data.csv
 ```
 
+The notebook writes a yearly table to `data/processed/yearly_generation_twh.csv`. That folder is gitignored too. Re-run `notebooks/Project_Assignment_02.ipynb` to rebuild it.
+
 ## Optional later (not required for the proposal)
 
 - Ember yearly electricity (~371,000 rows): https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/yearly_full_release_long_format.csv
