@@ -19,7 +19,7 @@ Team Submission for Project Assignment #1
 
 **Source Link:** https://ember-energy.org/data/monthly-electricity-data/
 
-**Direct file:** https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/monthly_full_release_long_format.csv
+**Direct file:** https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_monthly_global.csv
 
 **Size/Scope:** About 515,000 rows, 18 columns, 67 MB. About 100 countries. Monthly from 1999 through mid-2026. Public and free (credit Ember).
 
@@ -49,5 +49,5 @@ About 23,000 rows. Yearly energy use plus population and GDP, so we can check wh
 - `README.md` – project overview
 - `data/` – download instructions
 - `notebooks/` – exploratory analysis notebooks (to be added)
-- `src/` – source code (to be added)
+- `src/` – source code
 - `.gitignore` – standard ignores

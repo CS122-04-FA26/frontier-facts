@@ -19,6 +19,21 @@ Do not commit the data files. See [`data/README.md`](data/README.md).
 2. **Our World in Data Energy Dataset** (yearly energy, population, GDP)  
    https://github.com/owid/energy-data
 
+## Run it
+
+```bash
+# 1. Python pipeline: download data (see data/README.md), then export JSON for the dashboard
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+PYTHONPATH=src .venv/bin/python -m frontier_facts.export
+PYTHONPATH=src .venv/bin/python -m pytest tests
+
+# 2. Dashboard (Next.js, styled after Plentium)
+cd dashboard && npm install && npm run dev   # http://localhost:3000
+```
+
+- `src/frontier_facts/` — loading, cleaning, analysis, and the JSON export
+- `dashboard/` — interactive dashboard (country picker, fuel mix, clean share, energy vs. GDP, leaderboards)
+
 ## Notebooks
 
 - `notebooks/Project_Assignment_02.ipynb` — progress report and first charts
@@ -32,7 +47,9 @@ README.md
 PROJECT_PROPOSAL.md
 data/          # download instructions only
 notebooks/     # analysis
-src/           # source code (to be added)
+src/           # Python pipeline (data, analysis, export)
+dashboard/     # Next.js dashboard
+tests/
 .gitignore
 requirements.txt
 ```

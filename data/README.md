@@ -7,12 +7,12 @@ Do not put the actual datasets in git. Download them locally.
 About 515,000 rows. This is the large file.
 
 - Page: https://ember-energy.org/data/monthly-electricity-data/
-- File: https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/monthly_full_release_long_format.csv
+- File: https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_monthly_global.csv
 
 ```bash
 mkdir -p data/raw
 curl -L -o data/raw/ember-monthly-electricity.csv \
-  https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/monthly_full_release_long_format.csv
+  https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_monthly_global.csv
 ```
 
 ## 2. Our World in Data Energy Dataset (supporting)
