@@ -47,6 +47,17 @@ def headline(p: pd.DataFrame, s: pd.DataFrame) -> dict:
     }
 
 
+def people_json(owid, area) -> dict:
+    """Long-run population and per-person energy, electricity and GDP (OWID, 1990+)."""
+    h = an.people_history(owid, area)
+    return {
+        "years": ints(h["year"]), "population": ints(h["population"]),
+        "electricityPerCapitaKWh": clean(h["electricity_demand_per_capita"], 0),
+        "primaryEnergyPerCapitaKWh": clean(h["energy_per_capita"], 0),
+        "gdpPerCapita": clean(h["gdp_per_capita"], 0),
+    }
+
+
 def place_json(yearly, owid, area, display=None) -> dict:
     """Full per-place payload in the dashboard schema."""
     name = display or area
@@ -73,6 +84,7 @@ def place_json(yearly, owid, area, display=None) -> dict:
             "primaryEnergyPerCapitaKWh": clean(o["energy_per_capita"], 0),
             "electricityPerCapitaKWh": clean(o["electricity_demand_per_capita"], 0),
         },
+        "people": people_json(owid, area),
         "headline": headline(p, s),
     }
 
@@ -115,7 +127,23 @@ def main():
     scatter = [{"name": r["name"], "slug": slug[r["name"]], "year": int(r["year"]),
                 "gdpPerCapita": round(r["gdpPerCapita"]), "electricityPerCapitaKWh": round(r["electricityPerCapitaKWh"]),
                 "population": int(r["population"])} for _, r in sc.iterrows()]
+    def per_cap_leaders():
+        rows = []
+        for a in countries:
+            h = an.people_history(owid, a).dropna(subset=["electricity_demand_per_capita"])
+            if not h.empty:
+                rows.append({"name": a, "slug": slug[a], "value": round(float(h["electricity_demand_per_capita"].iloc[-1]))})
+        return sorted(rows, key=lambda r: -r["value"])[:10]
+    wp = an.people_history(owid, "World").dropna(subset=["electricity_demand_per_capita"])
+    people = an.population_by_clean_share(yearly, owid, countries)
+    people["world"] = {
+        "firstYear": int(wp["year"].iloc[0]), "lastYear": int(wp["year"].iloc[-1]),
+        "populationFirst": int(wp["population"].iloc[0]), "populationLast": int(wp["population"].iloc[-1]),
+        "electricityPerCapitaKWhFirst": round(float(wp["electricity_demand_per_capita"].iloc[0])),
+        "electricityPerCapitaKWhLast": round(float(wp["electricity_demand_per_capita"].iloc[-1]))}
+    people["topElectricityPerCapita"] = per_cap_leaders()
     write(OUT / "summary.json", {
+        "people": people,
         "world": world["headline"],
         "leaders": {"cleanShare": top("clean"), "windSolarShare": top("windSolar"),
                     "nuclearShare": top("nuclear"), "solarGrowth": top("solarGrowth"),

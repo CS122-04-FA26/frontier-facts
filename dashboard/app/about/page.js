@@ -14,6 +14,7 @@ const rules = [
   <>Fuels are grouped into <A>Coal, Gas, Nuclear, Hydro, Wind, Solar, Bioenergy and Other</A>. Clean = nuclear + hydro + wind + solar + bioenergy.</>,
   <>Shares are percentages of total generation. A missing value stays <A>missing (null)</A> instead of being filled with zero, and charts skip it.</>,
   <>Population, GDP and per-person figures come from <A>Our World in Data</A> and are matched to countries by name; countries without a match are left off the prosperity scatter.</>,
+  <>The People tab uses <A>OWID population</A> and per-person series (1990-2025); people are grouped by their country&apos;s latest clean-electricity share, covering only the countries in this dataset, and gaps stay <A>null</A>.</>,
 ]
 
 export default function About() {

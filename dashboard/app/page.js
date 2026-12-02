@@ -24,6 +24,8 @@ export default function Home() {
   const { data: world } = useSWR('/data/world.json', fetcher)
   const { data: index } = useIndex()
   const h = world?.headline
+  const { data: summary } = useSWR('/data/summary.json', fetcher)
+  const pw = summary?.people?.world
 
   return (
     <div className='main'>
@@ -39,7 +41,7 @@ export default function Home() {
             Is the world moving toward <A>abundance</A>?
           </Narrative>
 
-          <div className='grid sm:grid-cols-3 gap-3 my-8' aria-live='polite'>
+          <div className='grid sm:grid-cols-2 lg:grid-cols-4 gap-3 my-8' aria-live='polite'>
             <Stat label={h ? `World generation since ${h.firstYear}` : 'World generation'} sub={h ? `${Math.round(h.totalTWhFirst).toLocaleString()} to ${Math.round(h.totalTWhLatest).toLocaleString()} TWh` : 'Loading...'}>
               {h && isNum(h.growthMultiple) ? <Counter value={(h.growthMultiple - 1) * 100} suffix='%' prefix={h.growthMultiple >= 1 ? '+' : ''} /> : 'n/a'}
             </Stat>
@@ -48,6 +50,9 @@ export default function Home() {
             </Stat>
             <Stat label='Wind + solar share' sub={h ? `${h.windSolarShareFirst?.toFixed(1)}% in ${h.firstYear} to ${h.windSolarShareLatest?.toFixed(1)}% in ${h.lastYear}` : 'Loading...'}>
               {h ? <Counter value={h.windSolarShareLatest} decimals={1} suffix='%' /> : 'n/a'}
+            </Stat>
+            <Stat label='Electricity per person' sub={pw ? `kWh a year, ${pw.firstYear} to ${pw.lastYear}: ${Math.round(pw.electricityPerCapitaKWhFirst).toLocaleString()} to ${Math.round(pw.electricityPerCapitaKWhLast).toLocaleString()}` : 'Loading...'}>
+              {pw && isNum(pw.electricityPerCapitaKWhLast) ? <Counter value={pw.electricityPerCapitaKWhLast} suffix=' kWh' /> : 'n/a'}
             </Stat>
           </div>
 

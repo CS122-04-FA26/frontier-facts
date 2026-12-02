@@ -89,3 +89,37 @@ def scatter_table(owid: pd.DataFrame, countries: list[str], year: int) -> pd.Dat
                      "electricityPerCapitaKWh": r["electricity_demand_per_capita"],
                      "population": r["population"]})
     return pd.DataFrame(rows)
+
+
+PEOPLE_FROM = 1990  # long-run per-person history starts here (OWID)
+
+
+def people_history(owid: pd.DataFrame, area: str, start: int = PEOPLE_FROM) -> pd.DataFrame:
+    """Population and per-person energy/electricity/GDP since `start` (OWID)."""
+    o = owid_for(owid, area)
+    o = o[o["year"] >= start].copy()
+    o["gdp_per_capita"] = o["gdp"] / o["population"]
+    return o
+
+
+def population_by_clean_share(yearly: pd.DataFrame, owid: pd.DataFrame, countries: list[str],
+                              edges=(0, 20, 40, 60, 80, 101), year: int = 2025) -> dict:
+    """How many people live in countries at each clean-electricity level."""
+    world_pop = owid_for(owid, "World").set_index("year")["population"].get(year)
+    rows = []
+    for a in countries:
+        s = shares(place(yearly, a))["clean"]
+        o = owid_for(owid, a).set_index("year")["population"]
+        if year in s.index and year in o.index and pd.notna(s[year]) and pd.notna(o[year]):
+            rows.append((a, float(s[year]), float(o[year])))
+    brackets = []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        inside = [r for r in rows if lo <= r[1] < hi]
+        pop = sum(r[2] for r in inside)
+        brackets.append({"min": lo, "max": min(hi, 100), "countries": len(inside),
+                         "population": int(pop),
+                         "shareOfWorld": round(100 * pop / world_pop, 1) if world_pop else None})
+    covered = sum(r[2] for r in rows)
+    return {"year": year, "worldPopulation": int(world_pop) if world_pop else None,
+            "coveragePct": round(100 * covered / world_pop, 1) if world_pop else None,
+            "brackets": brackets}

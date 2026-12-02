@@ -8,9 +8,10 @@ import { InViewFade } from '@/components/fade'
 import { Counter } from '@/components/counter'
 import { MixChart, ShareLines, DemandChart, ProsperityScatter, CompareChart } from '@/components/dash/charts'
 import { Leaderboards } from '@/components/dash/leaderboard'
+import { PeopleTiles, ElectricityPerPerson, PopulationVsEnergy, CleanBrackets, TopPerPerson } from '@/components/dash/people'
 import { useIndex, usePlace, useSummary, span, fmt, isNum, possessive } from '@/lib/data'
 
-const TABS = ['overview', 'trends', 'prosperity', 'compare', 'leaderboards']
+const TABS = ['overview', 'trends', 'prosperity', 'compare', 'leaderboards', 'people']
 
 const Tile = ({ label, value, decimals = 0, suffix = '', sub }) => (
   <div className='chart px-4 py-4 !overflow-hidden' role='group' aria-label={label}>
@@ -77,6 +78,7 @@ export default function Dashboard() {
   const { data: place, error: placeError } = usePlace(slug)
   const cmpSlug = compare === slug ? (slug === 'world' ? 'united-states' : 'world') : compare
   const { data: other } = usePlace(tab === 'compare' ? cmpSlug : null)
+  const { data: world } = usePlace('world')
   const pick = (s) => { setCountry(s); setTab('overview') }
 
   if (indexError || placeError) return <div className='loading-page'>Could not load data</div>
@@ -121,6 +123,20 @@ export default function Dashboard() {
           <div className='mb-10'><Leaderboards summary={summary} onPick={pick} /></div>
         </TabsContent>
 
+        <TabsContent value='people' className='frame-content pt-14'>
+          <TextRevealWipe className='title'>{name}</TextRevealWipe>
+          <Acc body={<>Abundant electricity only matters if it reaches <A>people</A>. These charts divide the power supply by <A>headcount</A> and show how many people live on <A>clean grids</A>.</>}>
+            How does <A>energy abundance</A> reach <A>people</A>? Look at <A>{possessive(name)}</A> electricity <A>per person</A>.
+          </Acc>
+          <div className='space-y-5 mb-10'>
+            <InViewFade initialDelay={200}><PeopleTiles place={place} /></InViewFade>
+            <ElectricityPerPerson place={place} world={world} />
+            <PopulationVsEnergy place={place} />
+            <CleanBrackets summary={summary} />
+            <TopPerPerson summary={summary} onPick={(s) => { setCountry(s); setTab('people') }} />
+          </div>
+        </TabsContent>
+
         <TabsList>
           <InViewFade initialDelay={300} className='flex-1 overflow-auto h-[80px] md:h-[calc(100%-118px)]'>
             <h1 className='tag mt-2' onClick={() => setTab('overview')}><div className='tag-box' />DASHBOARD</h1>
@@ -129,6 +145,7 @@ export default function Dashboard() {
             <TabsTrigger value='prosperity'><div className='font-mono'>03</div> Prosperity</TabsTrigger>
             <TabsTrigger value='compare'><div className='font-mono'>04</div> Compare</TabsTrigger>
             <TabsTrigger value='leaderboards'><div className='font-mono'>05</div> Leaderboards</TabsTrigger>
+            <TabsTrigger value='people'><div className='font-mono'>06</div> People</TabsTrigger>
           </InViewFade>
           {tab === 'compare' && <Combobox options={options.filter((o) => o.value !== slug)} value={cmpSlug} setValue={setCompare} label='Compare with' />}
           <Combobox options={options} value={slug} setValue={setCountry} label='Country' />
