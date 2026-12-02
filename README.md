@@ -1,7 +1,8 @@
 # Frontier Facts
 
 **CS 122-04 · Fall 2026**  
-Repo: [CS122-04-FA26/frontier-facts](https://github.com/CS122-04-FA26/frontier-facts)
+Repo: [CS122-04-FA26/frontier-facts](https://github.com/CS122-04-FA26/frontier-facts)  
+Live dashboard: https://frontier-facts.vercel.app
 
 A positive, unified, and factual way to look at humanity's frontier technologies — the ones carrying us toward a world of abundance.
 
