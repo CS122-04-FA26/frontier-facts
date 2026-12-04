@@ -45,10 +45,14 @@ def eligible_countries(yearly: pd.DataFrame, min_years: int = MIN_YEARS) -> list
     return sorted(counts[(counts["count"] >= min_years) & (counts["max"] == last)].index)
 
 
+# Common start year for growth: China and India have no earlier full years than 2016 and 2019
+SOLAR_BASE_YEAR = 2019
+
+
 def rank(yearly: pd.DataFrame, countries: list[str], metric: str, n: int = 10) -> list[tuple[str, float]]:
     """Rank countries by a metric at their latest year.
 
-    metric: 'total', 'clean', 'windSolar', 'nuclear', 'solarGrowth' (TWh gain since 2015).
+    metric: 'total', 'clean', 'windSolar', 'nuclear', 'solarGrowth' (TWh gain since SOLAR_BASE_YEAR).
     """
     out = []
     for a in countries:
@@ -56,9 +60,9 @@ def rank(yearly: pd.DataFrame, countries: list[str], metric: str, n: int = 10) -
         if metric == "total":
             v = p["Total"].iloc[-1]
         elif metric == "solarGrowth":
-            if 2015 not in p.index:
+            if SOLAR_BASE_YEAR not in p.index:
                 continue
-            v = p["Solar"].iloc[-1] - p["Solar"].get(2015, np.nan)
+            v = p["Solar"].iloc[-1] - p["Solar"].get(SOLAR_BASE_YEAR, np.nan)
         else:
             v = shares(p)[metric].iloc[-1]
         if pd.notna(v):

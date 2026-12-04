@@ -7,7 +7,7 @@ const BOARDS = [
   { key: 'cleanShare', title: 'Cleanest grids', unit: '%', digits: 1, note: (r) => `${r.name} runs on ${fmt(r.value, 1)}% clean electricity.` },
   { key: 'windSolarShare', title: 'Wind + solar leaders', unit: '%', digits: 1, note: (r) => `${r.name} gets ${fmt(r.value, 1)}% of its power from wind and solar.` },
   { key: 'nuclearShare', title: 'Nuclear leaders', unit: '%', digits: 1, note: (r) => `${r.name} generates ${fmt(r.value, 1)}% of its electricity from nuclear.` },
-  { key: 'solarGrowth', title: 'Fastest solar growth', unit: '%', digits: 0, note: (r) => `${r.name}'s solar output grew ${fmt(r.value, 0)}% in the latest year.` },
+  { key: 'solarGrowth', title: 'Most solar added since 2019', unit: ' TWh', digits: 0, note: (r) => `${r.name} added ${fmt(r.value, 0)} TWh of yearly solar generation between 2019 and 2025.` },
 ]
 
 const Board = ({ board, rows, onPick }) => {

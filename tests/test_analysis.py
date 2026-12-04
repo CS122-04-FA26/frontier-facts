@@ -22,3 +22,9 @@ def test_eligible_countries_exclude_regions():
 def test_other_nonnegative():
     p = an.place(load_yearly(), "Germany")
     assert (p["Other"] >= 0).all()
+
+
+def test_solar_growth_ranking_includes_large_late_reporters():
+    y = load_yearly()
+    names = [n for n, _ in an.rank(y, an.eligible_countries(y), "solarGrowth")]
+    assert names[0] == "China" and "India" in names

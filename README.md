@@ -37,7 +37,14 @@ cd dashboard && npm install && npm run dev   # http://localhost:3000
 
 ## Notebooks
 
-- `notebooks/Project_Assignment_02.ipynb` — progress report and first charts
+- `notebooks/Final_Project.ipynb` — final cleaned yearly numbers, charts, and answer
+- `notebooks/Project_Assignment_02.ipynb` — progress report from October (written for Ember's old file format, so it does not re-run on the current download)
+
+Plot one country:
+
+```bash
+.venv/bin/python src/plot_country.py France
+```
 
 Download the data before re-running the notebook. See [`data/README.md`](data/README.md).
 
